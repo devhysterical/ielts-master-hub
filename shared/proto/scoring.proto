@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package scoring;
+
+option go_package = "github.com/ielts-master-hub/backend-worker/pkg/proto/scoring";
+
+// ScoringService provides gRPC methods for the scoring engine.
+service ScoringService {
+  // SubmitAnswers sends exam answers for scoring.
+  rpc SubmitAnswers (SubmitAnswersRequest) returns (SubmitAnswersResponse);
+
+  // GetResult retrieves the scoring result for a submission.
+  rpc GetResult (GetResultRequest) returns (GetResultResponse);
+}
+
+message AnswerItem {
+  string question_id = 1;
+  string answer = 2;
+}
+
+message SubmitAnswersRequest {
+  string exam_id = 1;
+  string user_id = 2;
+  repeated AnswerItem answers = 3;
+}
+
+message SubmitAnswersResponse {
+  string submission_id = 1;
+  string status = 2;
+  string message = 3;
+}
+
+message GetResultRequest {
+  string submission_id = 1;
+}
+
+message GetResultResponse {
+  string submission_id = 1;
+  string exam_id = 2;
+  string user_id = 3;
+  int32 total_score = 4;
+  int32 max_score = 5;
+  double percentage = 6;
+  int32 correct_count = 7;
+  repeated string incorrect_list = 8;
+}
