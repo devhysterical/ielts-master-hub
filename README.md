@@ -44,7 +44,7 @@ A high-performance IELTS learning & testing platform built with a hybrid microse
 cd frontend
 cp .env.example .env        # Configure API URLs
 npm install
-npm run dev                  # http://localhost:3000
+npm run dev                  # http://localhost:5173
 ```
 
 ### 2. Backend-Main (NestJS)
@@ -53,7 +53,7 @@ npm run dev                  # http://localhost:3000
 cd backend-main
 cp .env.example .env         # Configure Redis, Supabase
 npm install
-npm run start:dev            # http://localhost:3001
+npm run start:dev            # http://localhost:8443
 ```
 
 ### 3. Backend-Worker (Go)
