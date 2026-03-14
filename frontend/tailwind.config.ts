@@ -6,11 +6,20 @@ export default {
     "./layouts/**/*.vue",
     "./pages/**/*.vue",
     "./app.vue",
+    "./app/**/*.{vue,ts}",
   ],
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+        sans: [
+          "Atkinson Hyperlegible",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica",
+          "Arial",
+          "sans-serif",
+        ],
+        display: ["Crimson Pro", "Times New Roman", "serif"],
       },
       colors: {
         navy: {

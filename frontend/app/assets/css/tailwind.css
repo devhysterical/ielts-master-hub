@@ -3,8 +3,21 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --surface-primary: #f8fafc;
+    --surface-elevated: #ffffff;
+    --ink-primary: #020617;
+    --ink-secondary: #334155;
+    --line-subtle: #e2e8f0;
+    --accent-primary: #0369a1;
+  }
+
   body {
-    @apply bg-slate-50 text-navy-800 font-sans antialiased;
+    @apply bg-slate-50 text-slate-900 font-sans antialiased;
+    background-image:
+      radial-gradient(circle at 12% 8%, #e2e8f0 0%, #f8fafc 36%),
+      linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    min-height: 100vh;
   }
 
   h1,
@@ -13,15 +26,19 @@
   h4,
   h5,
   h6 {
-    @apply font-semibold tracking-tight;
+    @apply font-display font-semibold tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-sky-200 text-slate-900;
   }
 }
 
 @layer components {
   .btn-primary {
     @apply inline-flex items-center justify-center px-6 py-2.5
-      bg-accent-primary text-white font-medium rounded-lg
-      hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2
+      bg-sky-700 text-white font-medium rounded-lg cursor-pointer
+      hover:bg-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2
       transition-all duration-200 ease-in-out
       disabled:opacity-50 disabled:cursor-not-allowed;
   }
@@ -43,5 +60,26 @@
       text-navy-800 placeholder-slate-400
       focus:outline-none focus:ring-2 focus:ring-accent-primary focus:border-transparent
       transition-all duration-200;
+  }
+
+  .section-entrance {
+    animation: sectionIn 320ms ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-entrance {
+    animation: none;
+  }
+}
+
+@keyframes sectionIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

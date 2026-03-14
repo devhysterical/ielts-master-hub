@@ -1,11 +1,12 @@
 <template>
-  <div class="question-list">
+  <section
+    class="question-list section-entrance"
+    aria-label="Question list panel">
     <div class="question-header">
-      <h3
-        class="text-sm font-semibold uppercase tracking-widest text-accent-primary">
+      <h3 class="question-range">
         Questions {{ startNumber }}–{{ startNumber + questions.length - 1 }}
       </h3>
-      <p class="text-xs text-slate-500 mt-1">{{ instruction }}</p>
+      <p class="question-instruction">{{ instruction }}</p>
     </div>
 
     <div class="questions">
@@ -23,6 +24,7 @@
             :id="`question-${question.id}`"
             type="text"
             class="input-field mt-2"
+            maxlength="40"
             placeholder="Type your answer..."
             :value="answers[question.id] || ''"
             @input="
@@ -34,7 +36,7 @@
         </div>
       </div>
     </div>
-  </div>
+  </section>
 </template>
 
 <script setup lang="ts">
@@ -63,11 +65,19 @@ function onAnswerChange(questionId: string, value: string): void {
 
 <style scoped>
 .question-list {
-  @apply h-full overflow-y-auto px-8 py-6;
+  @apply h-full overflow-y-auto px-4 md:px-8 py-6;
 }
 
 .question-header {
-  @apply mb-6 pb-4 border-b border-slate-200;
+  @apply mb-6 pb-4 border-b border-slate-200 sticky top-0 z-10 bg-white/95 backdrop-blur-sm;
+}
+
+.question-range {
+  @apply text-xs md:text-sm font-semibold uppercase tracking-[0.2em] text-sky-700;
+}
+
+.question-instruction {
+  @apply text-xs md:text-sm text-slate-600 mt-1;
 }
 
 .questions {
@@ -75,16 +85,16 @@ function onAnswerChange(questionId: string, value: string): void {
 }
 
 .question-item {
-  @apply flex gap-4 p-4 rounded-lg bg-white border border-slate-200
-    transition-all duration-200;
+  @apply flex gap-4 p-4 rounded-xl bg-white border border-slate-200
+    transition-all duration-200 shadow-sm hover:shadow-md;
 }
 
 .question-item.answered {
-  @apply border-accent-primary/30 bg-blue-50/50;
+  @apply border-sky-300 bg-sky-50/50;
 }
 
 .question-number {
-  @apply flex-shrink-0 w-8 h-8 rounded-full bg-navy-800 text-white
+  @apply flex-shrink-0 w-8 h-8 rounded-full bg-slate-900 text-white
     flex items-center justify-center text-sm font-bold;
 }
 
@@ -93,6 +103,6 @@ function onAnswerChange(questionId: string, value: string): void {
 }
 
 .question-text {
-  @apply text-sm text-navy-700 leading-relaxed;
+  @apply text-sm md:text-[15px] text-slate-800 leading-relaxed;
 }
 </style>

@@ -1,19 +1,29 @@
 <template>
   <NuxtLayout name="exam">
     <div class="split-view">
-      <!-- Left Panel: Reading Passage -->
-      <div class="left-panel">
+      <section class="left-panel" aria-label="Passage panel">
         <ExamReadingPassage
           :passage-number="1"
           :title="passageTitle"
           :paragraphs="passageParagraphs" />
-      </div>
+      </section>
 
-      <!-- Resizer Handle -->
-      <div class="divider" />
+      <div class="divider" aria-hidden="true" />
 
-      <!-- Right Panel: Questions -->
-      <div class="right-panel">
+      <section class="right-panel" aria-label="Questions panel">
+        <div class="status-bar">
+          <div class="status-card">
+            <p class="status-label">Completion</p>
+            <p class="status-value">
+              {{ examStore.answeredCount }} / {{ questions.length }} answered
+            </p>
+          </div>
+          <div class="status-card">
+            <p class="status-label">Question Set</p>
+            <p class="status-value">Sentence Completion</p>
+          </div>
+        </div>
+
         <ExamQuestionList
           :questions="questions"
           :start-number="1"
@@ -21,11 +31,10 @@
           :answers="examStore.answers"
           @update-answer="examStore.updateAnswer" />
 
-        <!-- Submit Section -->
         <div class="submit-section">
           <div class="flex items-center justify-between">
-            <span class="text-sm text-slate-500">
-              {{ examStore.answeredCount }} / {{ questions.length }} answered
+            <span class="text-sm text-slate-600">
+              Ensure every response follows IELTS answer-length requirements.
             </span>
             <button
               id="submit-answers-btn"
@@ -62,7 +71,7 @@
             {{ examStore.error }}
           </p>
         </div>
-      </div>
+      </section>
     </div>
   </NuxtLayout>
 </template>
@@ -135,19 +144,41 @@ const questions = [
 }
 
 .left-panel {
-  @apply w-1/2 bg-white border-r border-slate-200 overflow-hidden;
+  @apply w-full lg:w-1/2 bg-slate-50 border-r border-slate-200 overflow-hidden;
 }
 
 .divider {
-  @apply w-1 bg-slate-300 cursor-col-resize hover:bg-accent-primary
+  @apply hidden lg:block w-1 bg-slate-300 cursor-col-resize hover:bg-sky-600
     transition-colors duration-200 flex-shrink-0;
 }
 
 .right-panel {
-  @apply w-1/2 bg-slate-50 overflow-hidden flex flex-col;
+  @apply w-full lg:w-1/2 bg-white overflow-hidden flex flex-col;
 }
 
 .submit-section {
-  @apply flex-shrink-0 px-8 py-4 bg-white border-t border-slate-200;
+  @apply flex-shrink-0 px-4 md:px-8 py-4 bg-white border-t border-slate-200;
+}
+
+.status-bar {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-3 px-4 md:px-8 pt-4;
+}
+
+.status-card {
+  @apply rounded-lg border border-slate-200 bg-slate-50 px-4 py-3;
+}
+
+.status-label {
+  @apply text-[11px] uppercase tracking-[0.16em] text-slate-500;
+}
+
+.status-value {
+  @apply text-sm font-semibold text-slate-800 mt-0.5;
+}
+
+@media (max-width: 1023px) {
+  .split-view {
+    @apply flex-col;
+  }
 }
 </style>
